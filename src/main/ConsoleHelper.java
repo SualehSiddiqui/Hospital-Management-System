@@ -4,33 +4,20 @@ import java.util.Scanner;
 
 public class ConsoleHelper {
 
-    private static Scanner scanner = new Scanner(System.in);
-
-    public static void printSuccess(String message) {
-        System.out.println("[SUCCESS] " + message);
-    }
-
-    public static void printError(String message) {
-        System.out.println("[ERROR] " + message);
-    }
-
-    public static void printInfo(String message) {
-        System.out.println("[INFO] " + message);
-    }
+    private static Scanner sc = new Scanner(System.in);
 
     public static String getInput(String prompt) {
         System.out.print(prompt + ": ");
-        return scanner.nextLine().trim();
+        return sc.nextLine().trim();
     }
 
     public static int getIntInput(String prompt) {
         while (true) {
             try {
                 System.out.print(prompt + ": ");
-                int value = Integer.parseInt(scanner.nextLine().trim());
-                return value;
+                return Integer.parseInt(sc.nextLine().trim());
             } catch (NumberFormatException e) {
-                printError("Please enter a valid number.");
+                System.out.println("Please enter a valid number.");
             }
         }
     }
@@ -39,21 +26,27 @@ public class ConsoleHelper {
         while (true) {
             try {
                 System.out.print(prompt + ": ");
-                double value = Double.parseDouble(scanner.nextLine().trim());
-                return value;
+                return Double.parseDouble(sc.nextLine().trim());
             } catch (NumberFormatException e) {
-                printError("Please enter a valid number.");
+                System.out.println("Please enter a valid number.");
             }
         }
     }
 
     public static int getMenuChoice(int min, int max) {
         while (true) {
-            int choice = getIntInput("Enter your choice");
-            if (choice >= min && choice <= max) {
-                return choice;
-            }
-            printError("Please enter a number between " + min + " and " + max + ".");
+            int choice = getIntInput("Enter choice");
+            if (choice >= min && choice <= max) return choice;
+            System.out.println("Please enter a number between " + min + " and " + max + ".");
         }
+    }
+
+    public static void printLine() {
+        System.out.println("-----------------------------");
+    }
+
+    public static void pause() {
+        System.out.print("\nPress Enter to continue...");
+        sc.nextLine();
     }
 }

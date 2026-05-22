@@ -9,18 +9,17 @@ public class Doctor extends Person {
     public Doctor(String id, String name, int age, String gender, String phone,
                   String specialization, String qualification, double consultationFee) {
         super(id, name, age, gender, phone);
-        this.specialization  = specialization;
-        this.qualification   = qualification;
+        this.specialization = specialization;
+        this.qualification = qualification;
         this.consultationFee = consultationFee;
     }
-
 
     public String getSpecialization() {
         return specialization;
     }
 
-    public void setSpecialization(String specialization) {
-        this.specialization = specialization;
+    public void setSpecialization(String s) {
+        this.specialization = s;
     }
 
     public String getQualification() {
@@ -31,8 +30,8 @@ public class Doctor extends Person {
         return consultationFee;
     }
 
-    public void setConsultationFee(double fee) {
-        this.consultationFee = fee;
+    public void setConsultationFee(double f) {
+        this.consultationFee = f;
     }
 
     @Override
@@ -42,16 +41,13 @@ public class Doctor extends Person {
 
     @Override
     public void displayInfo() {
-        System.out.println("-----------------------------");
-        System.out.println("Role            : " + getRole());
-        System.out.println("ID              : " + getId());
-        System.out.println("Name            : " + getName());
-        System.out.println("Age             : " + getAge());
-        System.out.println("Gender          : " + getGender());
-        System.out.println("Phone           : " + getPhone());
-        System.out.println("Specialization  : " + specialization);
-        System.out.println("Qualification   : " + qualification);
-        System.out.println("Consultation Fee: Rs " + consultationFee);
-        System.out.println("-----------------------------");
+        System.out.println("ID               : " + getId());
+        System.out.println("Name             : " + getName());
+        System.out.println("Age              : " + getAge());
+        System.out.println("Gender           : " + getGender());
+        System.out.println("Phone            : " + getPhone());
+        System.out.println("Specialization   : " + specialization);
+        System.out.println("Qualification    : " + qualification);
+        System.out.println("Consultation Fee : Rs. " + consultationFee);
     }
 }
