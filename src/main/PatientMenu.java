@@ -18,7 +18,7 @@ public class PatientMenu {
             System.out.println("3. Update Patient");
             System.out.println("4. Delete Patient");
             System.out.println("0. Back");
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
 
             int choice = ConsoleHelper.getMenuChoice(0, 4);
             switch (choice) {
@@ -53,22 +53,26 @@ public class PatientMenu {
 
         if (id.isEmpty() || name.isEmpty()) {
             System.out.println("ID and Name are required.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
         if (FileManager.recordExists(FILE, id)) {
             System.out.println("Patient ID already exists.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
-        // Format: id,name,age,gender,phone,bloodGroup,address,isAdmitted,wardId,admissionDate,dischargeDate
         String record = id + "," + name + "," + age + "," + gender + "," + phone + ","
                 + bloodGroup + "," + address + ",false,,,";
         FileManager.saveRecord(FILE, record);
+
+        String credentials = id + "," + name + "," + id + ",Patient";
+        FileManager.saveRecord("data/credentials.csv", credentials);
+        System.out.println("Username: " + name);
+        System.out.println("Password: " + id);
         System.out.println("Patient added successfully.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void viewAll() {
@@ -77,7 +81,7 @@ public class PatientMenu {
         if (records.isEmpty()) {
             System.out.println("No patients found.");
         } else {
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
             for (String r : records) {
                 String[] p = r.split(",");
                 System.out.println("ID     : " + p[0]);
@@ -87,10 +91,10 @@ public class PatientMenu {
                 System.out.println("Phone  : " + p[4]);
                 System.out.println("Blood  : " + p[5]);
                 System.out.println("Status : " + (p[7].equals("true") ? "Admitted" : "Not Admitted"));
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
             }
         }
-        ConsoleHelper.pause();
+        
     }
 
     public static void update() {
@@ -98,7 +102,7 @@ public class PatientMenu {
         String id = ConsoleHelper.getInput("Enter Patient ID to update");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Patient not found.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
@@ -111,7 +115,6 @@ public class PatientMenu {
         for (String r : records) {
             String[] p = r.split(",");
             if (p[0].trim().equals(id)) {
-                // Keep existing values for fields not being updated
                 p[1] = name.isEmpty() ? p[1] : name;
                 p[4] = phone.isEmpty() ? p[4] : phone;
                 p[6] = address.isEmpty() ? p[6] : address;
@@ -122,7 +125,7 @@ public class PatientMenu {
         }
         FileManager.rewriteFile(FILE, updated);
         System.out.println("Patient updated successfully.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void delete() {
@@ -130,11 +133,11 @@ public class PatientMenu {
         String id = ConsoleHelper.getInput("Enter Patient ID to delete");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Patient not found.");
-            ConsoleHelper.pause();
+            
             return;
         }
         FileManager.deleteRecord(FILE, id);
         System.out.println("Patient deleted successfully.");
-        ConsoleHelper.pause();
+        
     }
 }

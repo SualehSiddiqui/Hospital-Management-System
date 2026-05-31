@@ -18,7 +18,7 @@ public class BillingMenu {
             System.out.println("3. Mark Bill as Paid");
             System.out.println("4. Delete Bill");
             System.out.println("0. Back");
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
 
             int choice = ConsoleHelper.getMenuChoice(0, 4);
             switch (choice) {
@@ -52,25 +52,24 @@ public class BillingMenu {
 
         if (id.isEmpty() || patientId.isEmpty()) {
             System.out.println("Bill ID and Patient ID are required.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
         if (FileManager.recordExists(FILE, id)) {
             System.out.println("Bill ID already exists.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
         double subtotal = consult + medicine + room;
         double total = subtotal - (subtotal * discount / 100);
 
-        // Format: billId,patientId,consultFee,medicineFee,roomFee,discount,total,isPaid
         String record = id + "," + patientId + "," + consult + "," + medicine + ","
                 + room + "," + discount + "," + total + ",false";
         FileManager.saveRecord(FILE, record);
         System.out.println("Bill generated. Total: Rs. " + total);
-        ConsoleHelper.pause();
+        
     }
 
     public static void viewAll() {
@@ -79,17 +78,17 @@ public class BillingMenu {
         if (records.isEmpty()) {
             System.out.println("No bills found.");
         } else {
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
             for (String r : records) {
                 String[] p = r.split(",");
                 System.out.println("Bill ID    : " + p[0]);
                 System.out.println("Patient ID : " + p[1]);
                 System.out.println("Total      : Rs. " + p[6]);
                 System.out.println("Status     : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
             }
         }
-        ConsoleHelper.pause();
+        
     }
 
     public static void viewBill() {
@@ -100,7 +99,7 @@ public class BillingMenu {
         for (String r : records) {
             String[] p = r.split(",");
             if (p[1].trim().equals(patientId)) {
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
                 System.out.println("Bill ID          : " + p[0]);
                 System.out.println("Consultation Fee : Rs. " + p[2]);
                 System.out.println("Medicine Charges : Rs. " + p[3]);
@@ -108,12 +107,12 @@ public class BillingMenu {
                 System.out.println("Discount         : " + p[5] + "%");
                 System.out.println("Total Amount     : Rs. " + p[6]);
                 System.out.println("Status           : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
                 found = true;
             }
         }
         if (!found) System.out.println("No bill found for this patient.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void markPaid() {
@@ -122,7 +121,7 @@ public class BillingMenu {
 
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Bill not found.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
@@ -139,7 +138,7 @@ public class BillingMenu {
         }
         FileManager.rewriteFile(FILE, updated);
         System.out.println("Bill marked as paid.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void delete() {
@@ -147,11 +146,11 @@ public class BillingMenu {
         String id = ConsoleHelper.getInput("Enter Bill ID to delete");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Bill not found.");
-            ConsoleHelper.pause();
+            
             return;
         }
         FileManager.deleteRecord(FILE, id);
         System.out.println("Bill deleted.");
-        ConsoleHelper.pause();
+        
     }
 }

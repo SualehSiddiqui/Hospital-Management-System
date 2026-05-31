@@ -19,14 +19,14 @@ public class MedicalMenu {
 
         if (id.isEmpty() || patientId.isEmpty() || description.isEmpty()) {
             System.out.println("ID, Patient ID and Description are required.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
         String record = id + "," + patientId + "," + doctorId + "," + date + "," + description;
         FileManager.saveRecord(DIAGNOSIS_FILE, record);
         System.out.println("Diagnosis added successfully.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void addPrescription() {
@@ -40,14 +40,14 @@ public class MedicalMenu {
 
         if (id.isEmpty() || patientId.isEmpty() || medicine.isEmpty()) {
             System.out.println("ID, Patient ID and Medicine are required.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
         String record = id + "," + patientId + "," + doctorId + "," + medicine + "," + dosage + "," + date;
         FileManager.saveRecord(PRESCRIPTION_FILE, record);
         System.out.println("Prescription added successfully.");
-        ConsoleHelper.pause();
+        
     }
 
     public static void viewRecords() {
@@ -56,7 +56,7 @@ public class MedicalMenu {
 
         // Show diagnoses
         System.out.println("\nDiagnoses:");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
         List<String> diagnoses = FileManager.loadRecords(DIAGNOSIS_FILE);
         boolean found = false;
         for (String r : diagnoses) {
@@ -66,14 +66,14 @@ public class MedicalMenu {
                 System.out.println("Doctor      : " + p[2]);
                 System.out.println("Date        : " + p[3]);
                 System.out.println("Description : " + p[4]);
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
                 found = true;
             }
         }
         if (!found) System.out.println("No diagnoses found.");
 
         System.out.println("\nPrescriptions:");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
         List<String> prescriptions = FileManager.loadRecords(PRESCRIPTION_FILE);
         found = false;
         for (String r : prescriptions) {
@@ -84,11 +84,11 @@ public class MedicalMenu {
                 System.out.println("Medicine : " + p[3]);
                 System.out.println("Dosage   : " + p[4]);
                 System.out.println("Date     : " + p[5]);
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
                 found = true;
             }
         }
         if (!found) System.out.println("No prescriptions found.");
-        ConsoleHelper.pause();
+        
     }
 }

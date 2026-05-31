@@ -76,18 +76,4 @@ public class FileManager {
         }
         rewriteFile(filename, updated);
     }
-
-    public static void updateRecord(String filename, String id, String newData) {
-        List<String> records = loadRecords(filename);
-        List<String> updated = new ArrayList<>();
-        for (String record : records) {
-            String[] parts = record.split(",");
-            if (parts[0].trim().equals(id)) {
-                updated.add(newData);
-            } else {
-                updated.add(record);
-            }
-        }
-        rewriteFile(filename, updated);
-    }
 }

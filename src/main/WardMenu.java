@@ -21,7 +21,7 @@ public class WardMenu {
             System.out.println("4. Assign Bed to Patient");
             System.out.println("5. Release Bed");
             System.out.println("0. Back");
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
 
             int choice = ConsoleHelper.getMenuChoice(0, 5);
             switch (choice) {
@@ -55,7 +55,7 @@ public class WardMenu {
 
         if (FileManager.recordExists(WARDS_FILE, id)) {
             System.out.println("Ward ID already exists.");
-            ConsoleHelper.pause();
+
             return;
         }
 
@@ -70,7 +70,7 @@ public class WardMenu {
         }
 
         System.out.println("Ward added with " + beds + " beds.");
-        ConsoleHelper.pause();
+
     }
 
     static void viewWards() {
@@ -79,37 +79,37 @@ public class WardMenu {
         if (records.isEmpty()) {
             System.out.println("No wards found.");
         } else {
-            ConsoleHelper.printLine();
+            System.out.println("-----------------------------");
             for (String r : records) {
                 String[] p = r.split(",");
                 System.out.println("Ward ID        : " + p[0]);
                 System.out.println("Ward Name      : " + p[1]);
                 System.out.println("Total Beds     : " + p[2]);
                 System.out.println("Available Beds : " + p[3]);
-                ConsoleHelper.printLine();
+                System.out.println("-----------------------------");
             }
         }
-        ConsoleHelper.pause();
+
     }
 
     static void viewBeds() {
         System.out.println("\n-- View Beds --");
         String wardId = ConsoleHelper.getInput("Enter Ward ID");
         List<String> records = FileManager.loadRecords(BEDS_FILE);
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
         boolean found = false;
         for (String r : records) {
             String[] p = r.split(",");
             if (p[1].trim().equals(wardId)) {
                 System.out.println("Bed ID    : " + p[0]);
                 System.out.println("Status    : " + (p[2].equals("true") ? "Available" : "Occupied"));
-                System.out.println("Patient   : " + (p[3].trim().isEmpty() ? "None" : p[3]));
-                ConsoleHelper.printLine();
+                System.out.println("Patient   : " + (p[1].trim().isEmpty() ? "None" : p[1]));
+                System.out.println("-----------------------------");
                 found = true;
             }
         }
         if (!found) System.out.println("No beds found for this ward.");
-        ConsoleHelper.pause();
+        
     }
 
     static void assignBed() {
@@ -128,7 +128,7 @@ public class WardMenu {
             if (p[0].trim().equals(bedId)) {
                 if (p[2].equals("false")) {
                     System.out.println("Bed is already occupied.");
-                    ConsoleHelper.pause();
+                    
                     return;
                 }
                 wardId = p[1].trim();
@@ -143,7 +143,7 @@ public class WardMenu {
 
         if (!bedFound) {
             System.out.println("Bed ID not found.");
-            ConsoleHelper.pause();
+            
             return;
         }
 
@@ -179,7 +179,7 @@ public class WardMenu {
         FileManager.rewriteFile(PATIENTS_FILE, newPatients);
 
         System.out.println("Bed assigned successfully.");
-        ConsoleHelper.pause();
+        
     }
 
     static void releaseBed() {
@@ -235,6 +235,6 @@ public class WardMenu {
         FileManager.rewriteFile(PATIENTS_FILE, newPatients);
 
         System.out.println("Bed released successfully.");
-        ConsoleHelper.pause();
+        
     }
 }

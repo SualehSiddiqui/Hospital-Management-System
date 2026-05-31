@@ -5,7 +5,6 @@ import filehandling.FileManager;
 
 public class Main {
 
-    // ── File paths ───────────────────────────────────────────
     static final String PATIENTS_FILE = "data/patients.csv";
     static final String DOCTORS_FILE = "data/doctors.csv";
     static final String NURSES_FILE = "data/nurses.csv";
@@ -16,8 +15,6 @@ public class Main {
     static final String CREDENTIALS_FILE = "data/credentials.csv";
 
     public static void main(String[] args) {
-
-        // Make sure all files exist on startup
         FileManager.createFileIfNotExists(PATIENTS_FILE);
         FileManager.createFileIfNotExists(DOCTORS_FILE);
         FileManager.createFileIfNotExists(NURSES_FILE);
@@ -66,7 +63,6 @@ public class Main {
         System.out.println("\nThank you. Goodbye!");
     }
 
-    // ── Admin Menu ───────────────────────────────────────────
     static boolean adminMenu() {
         System.out.println("\n--- Admin Menu ---");
         System.out.println("1. Manage Patients");
@@ -76,7 +72,7 @@ public class Main {
         System.out.println("5. Manage Appointments");
         System.out.println("6. Manage Billing");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 6);
         switch (choice) {
@@ -104,7 +100,6 @@ public class Main {
         return true;
     }
 
-    // ── Doctor Menu ──────────────────────────────────────────
     static boolean doctorMenu() {
         System.out.println("\n--- Doctor Menu ---");
         System.out.println("1. View My Appointments");
@@ -112,7 +107,7 @@ public class Main {
         System.out.println("3. Add Diagnosis");
         System.out.println("4. Add Prescription");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 4);
         switch (choice) {
@@ -134,7 +129,6 @@ public class Main {
         return true;
     }
 
-    // ── Patient Menu ─────────────────────────────────────────
     static boolean patientMenu() {
         System.out.println("\n--- Patient Menu ---");
         System.out.println("1. View My Appointments");
@@ -143,7 +137,7 @@ public class Main {
         System.out.println("4. View Medical Records");
         System.out.println("5. View My Bill");
         System.out.println("0. Logout");
-        ConsoleHelper.printLine();
+        System.out.println("-----------------------------");
 
         int choice = ConsoleHelper.getMenuChoice(0, 5);
         switch (choice) {
