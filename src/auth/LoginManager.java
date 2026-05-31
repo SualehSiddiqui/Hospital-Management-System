@@ -22,10 +22,11 @@ public class LoginManager {
                 System.out.println("Login successful! Welcome, " + username + ".");
                 return result;
             }
+
             attempts++;
             int remaining = MAX_ATTEMPTS - attempts;
             if (remaining > 0) {
-                System.out.println("Invalid credentials. " + remaining + " attempt(s) left.");
+                System.out.println("Wrong credentials. " + remaining + " attempt(s) left.");
             }
         }
         System.out.println("Too many failed attempts.");
@@ -33,13 +34,12 @@ public class LoginManager {
     }
 
     private static String[] validate(String username, String password) {
-        FileManager.createFileIfNotExists(CREDENTIALS_FILE);
         List<String> records = FileManager.loadRecords(CREDENTIALS_FILE);
         for (String record : records) {
-            String[] parts = record.split(",");
-            if (parts.length < 4) continue;
-            if (parts[1].trim().equals(username) && parts[2].trim().equals(password)) {
-                return new String[]{parts[0].trim(), parts[1].trim(), parts[3].trim()};
+            String[] p = record.split(",");
+            if (p.length < 4) continue;
+            if (p[1].trim().equals(username) && p[2].trim().equals(password)) {
+                return new String[]{p[0].trim(), p[1].trim(), p[3].trim()};
             }
         }
         return null;

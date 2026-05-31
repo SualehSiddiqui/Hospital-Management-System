@@ -13,10 +13,10 @@ public class Admin extends Person {
 
     @Override
     public void displayInfo() {
-        System.out.println("ID          : " + getId());
-        System.out.println("Name        : " + getName());
-        System.out.println("Age         : " + getAge());
-        System.out.println("Gender      : " + getGender());
-        System.out.println("Phone       : " + getPhone());
+        System.out.println("ID    : " + getId());
+        System.out.println("Name  : " + getName());
+        System.out.println("Age   : " + getAge());
+        System.out.println("Gender: " + getGender());
+        System.out.println("Phone : " + getPhone());
     }
 }

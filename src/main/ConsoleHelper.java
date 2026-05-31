@@ -37,11 +37,7 @@ public class ConsoleHelper {
         while (true) {
             int choice = getIntInput("Enter choice");
             if (choice >= min && choice <= max) return choice;
-            System.out.println("Please enter a number between " + min + " and " + max + ".");
+            System.out.println("Enter a number between " + min + " and " + max + ".");
         }
     }
-
-
-
-
 }

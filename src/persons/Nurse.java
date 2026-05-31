@@ -5,8 +5,7 @@ public class Nurse extends Person {
     private String assignedWard;
     private String shift;
 
-    public Nurse(String id, String name, int age, String gender,
-                 String phone, String assignedWard, String shift) {
+    public Nurse(String id, String name, int age, String gender, String phone, String assignedWard, String shift) {
         super(id, name, age, gender, phone);
         this.assignedWard = assignedWard;
         this.shift = shift;
@@ -16,16 +15,16 @@ public class Nurse extends Person {
         return assignedWard;
     }
 
-    public void setAssignedWard(String w) {
-        this.assignedWard = w;
-    }
-
     public String getShift() {
         return shift;
     }
 
-    public void setShift(String s) {
-        this.shift = s;
+    public void setAssignedWard(String ward) {
+        this.assignedWard = ward;
+    }
+
+    public void setShift(String shift) {
+        this.shift = shift;
     }
 
     @Override

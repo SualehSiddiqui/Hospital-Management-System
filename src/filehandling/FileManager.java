@@ -19,8 +19,7 @@ public class FileManager {
 
     public static void saveRecord(String filename, String data) {
         createFileIfNotExists(filename);
-        try (FileWriter fw = new FileWriter(filename, true);
-             BufferedWriter bw = new BufferedWriter(fw)) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename, true))) {
             bw.write(data);
             bw.newLine();
         } catch (IOException e) {
@@ -45,8 +44,7 @@ public class FileManager {
     }
 
     public static void rewriteFile(String filename, List<String> records) {
-        try (FileWriter fw = new FileWriter(filename, false);
-             BufferedWriter bw = new BufferedWriter(fw)) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename, false))) {
             for (String record : records) {
                 bw.write(record);
                 bw.newLine();
@@ -57,8 +55,7 @@ public class FileManager {
     }
 
     public static boolean recordExists(String filename, String id) {
-        List<String> records = loadRecords(filename);
-        for (String record : records) {
+        for (String record : loadRecords(filename)) {
             String[] parts = record.split(",");
             if (parts[0].trim().equals(id)) return true;
         }
@@ -69,8 +66,7 @@ public class FileManager {
         List<String> records = loadRecords(filename);
         List<String> updated = new ArrayList<>();
         for (String record : records) {
-            String[] parts = record.split(",");
-            if (!parts[0].trim().equals(id)) {
+            if (!record.split(",")[0].trim().equals(id)) {
                 updated.add(record);
             }
         }

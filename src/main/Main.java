@@ -32,7 +32,7 @@ public class Main {
         while (running) {
             String[] session = LoginManager.login();
             if (session == null) {
-                System.out.println("\n1. Try Again");
+                System.out.println("1. Try Again");
                 System.out.println("0. Exit");
                 int c = ConsoleHelper.getMenuChoice(0, 1);
                 if (c == 0) running = false;
@@ -41,7 +41,6 @@ public class Main {
 
             String role = session[2];
             boolean loggedIn = true;
-
             while (loggedIn) {
                 switch (role) {
                     case "Admin":
@@ -60,7 +59,7 @@ public class Main {
             }
         }
 
-        System.out.println("\nThank you. Goodbye!");
+        System.out.println("Goodbye!");
     }
 
     static boolean adminMenu() {
@@ -72,8 +71,6 @@ public class Main {
         System.out.println("5. Manage Appointments");
         System.out.println("6. Manage Billing");
         System.out.println("0. Logout");
-        System.out.println("-----------------------------");
-
         int choice = ConsoleHelper.getMenuChoice(0, 6);
         switch (choice) {
             case 1:
@@ -102,13 +99,11 @@ public class Main {
 
     static boolean doctorMenu() {
         System.out.println("\n--- Doctor Menu ---");
-        System.out.println("1. View My Appointments");
-        System.out.println("2. View Assigned Patients");
+        System.out.println("1. View All Appointments");
+        System.out.println("2. View All Patients");
         System.out.println("3. Add Diagnosis");
         System.out.println("4. Add Prescription");
         System.out.println("0. Logout");
-        System.out.println("-----------------------------");
-
         int choice = ConsoleHelper.getMenuChoice(0, 4);
         switch (choice) {
             case 1:
@@ -137,8 +132,6 @@ public class Main {
         System.out.println("4. View Medical Records");
         System.out.println("5. View My Bill");
         System.out.println("0. Logout");
-        System.out.println("-----------------------------");
-
         int choice = ConsoleHelper.getMenuChoice(0, 5);
         switch (choice) {
             case 1:

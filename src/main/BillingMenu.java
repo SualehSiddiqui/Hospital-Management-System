@@ -2,8 +2,7 @@ package main;
 
 import filehandling.FileManager;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 public class BillingMenu {
 
@@ -18,8 +17,6 @@ public class BillingMenu {
             System.out.println("3. Mark Bill as Paid");
             System.out.println("4. Delete Bill");
             System.out.println("0. Back");
-            System.out.println("-----------------------------");
-
             int choice = ConsoleHelper.getMenuChoice(0, 4);
             switch (choice) {
                 case 1:
@@ -52,24 +49,19 @@ public class BillingMenu {
 
         if (id.isEmpty() || patientId.isEmpty()) {
             System.out.println("Bill ID and Patient ID are required.");
-            
             return;
         }
-
         if (FileManager.recordExists(FILE, id)) {
             System.out.println("Bill ID already exists.");
-            
             return;
         }
 
         double subtotal = consult + medicine + room;
         double total = subtotal - (subtotal * discount / 100);
 
-        String record = id + "," + patientId + "," + consult + "," + medicine + ","
-                + room + "," + discount + "," + total + ",false";
+        String record = id + "," + patientId + "," + consult + "," + medicine + "," + room + "," + discount + "," + total + ",false";
         FileManager.saveRecord(FILE, record);
         System.out.println("Bill generated. Total: Rs. " + total);
-        
     }
 
     public static void viewAll() {
@@ -77,51 +69,47 @@ public class BillingMenu {
         List<String> records = FileManager.loadRecords(FILE);
         if (records.isEmpty()) {
             System.out.println("No bills found.");
-        } else {
-            System.out.println("-----------------------------");
-            for (String r : records) {
-                String[] p = r.split(",");
-                System.out.println("Bill ID    : " + p[0]);
-                System.out.println("Patient ID : " + p[1]);
-                System.out.println("Total      : Rs. " + p[6]);
-                System.out.println("Status     : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
-                System.out.println("-----------------------------");
-            }
+            return;
         }
-        
+        for (String r : records) {
+            String[] p = r.split(",");
+            System.out.println("-----------------------------");
+            System.out.println("Bill ID   : " + p[0]);
+            System.out.println("Patient ID: " + p[1]);
+            System.out.println("Total     : Rs. " + p[6]);
+            System.out.println("Status    : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
+        }
+        System.out.println("-----------------------------");
     }
 
     public static void viewBill() {
         System.out.println("\n-- View My Bill --");
-        String patientId = ConsoleHelper.getInput("Enter your Patient ID");
+        String patientId = ConsoleHelper.getInput("Your Patient ID");
         List<String> records = FileManager.loadRecords(FILE);
         boolean found = false;
         for (String r : records) {
             String[] p = r.split(",");
             if (p[1].trim().equals(patientId)) {
                 System.out.println("-----------------------------");
-                System.out.println("Bill ID          : " + p[0]);
-                System.out.println("Consultation Fee : Rs. " + p[2]);
-                System.out.println("Medicine Charges : Rs. " + p[3]);
-                System.out.println("Room Charges     : Rs. " + p[4]);
-                System.out.println("Discount         : " + p[5] + "%");
-                System.out.println("Total Amount     : Rs. " + p[6]);
-                System.out.println("Status           : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
+                System.out.println("Bill ID         : " + p[0]);
+                System.out.println("Consultation Fee: Rs. " + p[2]);
+                System.out.println("Medicine Charges: Rs. " + p[3]);
+                System.out.println("Room Charges    : Rs. " + p[4]);
+                System.out.println("Discount        : " + p[5] + "%");
+                System.out.println("Total Amount    : Rs. " + p[6]);
+                System.out.println("Status          : " + (p[7].equals("true") ? "Paid" : "Unpaid"));
                 System.out.println("-----------------------------");
                 found = true;
             }
         }
         if (!found) System.out.println("No bill found for this patient.");
-        
     }
 
     public static void markPaid() {
         System.out.println("\n-- Mark Bill as Paid --");
-        String id = ConsoleHelper.getInput("Enter Bill ID");
-
+        String id = ConsoleHelper.getInput("Bill ID");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Bill not found.");
-            
             return;
         }
 
@@ -138,19 +126,16 @@ public class BillingMenu {
         }
         FileManager.rewriteFile(FILE, updated);
         System.out.println("Bill marked as paid.");
-        
     }
 
     public static void delete() {
         System.out.println("\n-- Delete Bill --");
-        String id = ConsoleHelper.getInput("Enter Bill ID to delete");
+        String id = ConsoleHelper.getInput("Bill ID to delete");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Bill not found.");
-            
             return;
         }
         FileManager.deleteRecord(FILE, id);
         System.out.println("Bill deleted.");
-        
     }
 }

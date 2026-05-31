@@ -18,10 +18,6 @@ public class Doctor extends Person {
         return specialization;
     }
 
-    public void setSpecialization(String s) {
-        this.specialization = s;
-    }
-
     public String getQualification() {
         return qualification;
     }
@@ -30,8 +26,12 @@ public class Doctor extends Person {
         return consultationFee;
     }
 
-    public void setConsultationFee(double f) {
-        this.consultationFee = f;
+    public void setSpecialization(String s) {
+        this.specialization = s;
+    }
+
+    public void setConsultationFee(double fee) {
+        this.consultationFee = fee;
     }
 
     @Override
@@ -41,13 +41,13 @@ public class Doctor extends Person {
 
     @Override
     public void displayInfo() {
-        System.out.println("ID               : " + getId());
-        System.out.println("Name             : " + getName());
-        System.out.println("Age              : " + getAge());
-        System.out.println("Gender           : " + getGender());
-        System.out.println("Phone            : " + getPhone());
-        System.out.println("Specialization   : " + specialization);
-        System.out.println("Qualification    : " + qualification);
-        System.out.println("Consultation Fee : Rs. " + consultationFee);
+        System.out.println("ID              : " + getId());
+        System.out.println("Name            : " + getName());
+        System.out.println("Age             : " + getAge());
+        System.out.println("Gender          : " + getGender());
+        System.out.println("Phone           : " + getPhone());
+        System.out.println("Specialization  : " + specialization);
+        System.out.println("Qualification   : " + qualification);
+        System.out.println("Consultation Fee: Rs. " + consultationFee);
     }
 }

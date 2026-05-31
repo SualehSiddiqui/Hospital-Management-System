@@ -24,16 +24,8 @@ public abstract class Person {
         return name;
     }
 
-    public void setName(String n) {
-        this.name = n;
-    }
-
     public int getAge() {
         return age;
-    }
-
-    public void setAge(int a) {
-        this.age = a;
     }
 
     public String getGender() {
@@ -44,8 +36,16 @@ public abstract class Person {
         return phone;
     }
 
-    public void setPhone(String p) {
-        this.phone = p;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public abstract String getRole();

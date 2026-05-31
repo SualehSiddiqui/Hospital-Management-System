@@ -2,8 +2,7 @@ package main;
 
 import filehandling.FileManager;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 public class DoctorMenu {
 
@@ -18,8 +17,6 @@ public class DoctorMenu {
             System.out.println("3. Update Doctor");
             System.out.println("4. Delete Doctor");
             System.out.println("0. Back");
-            System.out.println("-----------------------------");
-
             int choice = ConsoleHelper.getMenuChoice(0, 4);
             switch (choice) {
                 case 1:
@@ -56,7 +53,6 @@ public class DoctorMenu {
             System.out.println("ID and Name are required.");
             return;
         }
-
         if (FileManager.recordExists(FILE, id)) {
             System.out.println("Doctor ID already exists.");
             return;
@@ -69,10 +65,7 @@ public class DoctorMenu {
         String credentials = id + "," + name + "," + id + ",Doctor";
         FileManager.saveRecord("data/credentials.csv", credentials);
 
-        System.out.println("Login credentials created.");
-        System.out.println("Username: " + name);
-        System.out.println("Password: " + id);
-        
+        System.out.println("Doctor added. Username: " + name + " | Password: " + id);
     }
 
     public static void viewAll() {
@@ -80,32 +73,29 @@ public class DoctorMenu {
         List<String> records = FileManager.loadRecords(FILE);
         if (records.isEmpty()) {
             System.out.println("No doctors found.");
-        } else {
-            System.out.println("-----------------------------");
-            for (String r : records) {
-                String[] p = r.split(",");
-                System.out.println("ID             : " + p[0]);
-                System.out.println("Name           : " + p[1]);
-                System.out.println("Specialization : " + p[5]);
-                System.out.println("Qualification  : " + p[6]);
-                System.out.println("Fee            : Rs. " + p[7]);
-                System.out.println("-----------------------------");
-            }
+            return;
         }
-        
+        for (String r : records) {
+            String[] p = r.split(",");
+            System.out.println("-----------------------------");
+            System.out.println("ID            : " + p[0]);
+            System.out.println("Name          : " + p[1]);
+            System.out.println("Specialization: " + p[5]);
+            System.out.println("Qualification : " + p[6]);
+            System.out.println("Fee           : Rs. " + p[7]);
+        }
+        System.out.println("-----------------------------");
     }
 
     public static void update() {
         System.out.println("\n-- Update Doctor --");
-        String id = ConsoleHelper.getInput("Enter Doctor ID to update");
+        String id = ConsoleHelper.getInput("Doctor ID to update");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Doctor not found.");
-            
             return;
         }
-
-        String phone = ConsoleHelper.getInput("New Phone");
-        String specialization = ConsoleHelper.getInput("New Specialization");
+        String phone = ConsoleHelper.getInput("New Phone (leave blank to keep)");
+        String specialization = ConsoleHelper.getInput("New Specialization (leave blank to keep)");
         double fee = ConsoleHelper.getDoubleInput("New Consultation Fee");
 
         List<String> records = FileManager.loadRecords(FILE);
@@ -113,8 +103,8 @@ public class DoctorMenu {
         for (String r : records) {
             String[] p = r.split(",");
             if (p[0].trim().equals(id)) {
-                p[4] = phone.isEmpty() ? p[4] : phone;
-                p[5] = specialization.isEmpty() ? p[5] : specialization;
+                if (!phone.isEmpty()) p[4] = phone;
+                if (!specialization.isEmpty()) p[5] = specialization;
                 p[7] = String.valueOf(fee);
                 updated.add(String.join(",", p));
             } else {
@@ -122,20 +112,17 @@ public class DoctorMenu {
             }
         }
         FileManager.rewriteFile(FILE, updated);
-        System.out.println("Doctor updated successfully.");
-        
+        System.out.println("Doctor updated.");
     }
 
     public static void delete() {
         System.out.println("\n-- Delete Doctor --");
-        String id = ConsoleHelper.getInput("Enter Doctor ID to delete");
+        String id = ConsoleHelper.getInput("Doctor ID to delete");
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Doctor not found.");
-            
             return;
         }
         FileManager.deleteRecord(FILE, id);
-        System.out.println("Doctor deleted successfully.");
-        
+        System.out.println("Doctor deleted.");
     }
 }

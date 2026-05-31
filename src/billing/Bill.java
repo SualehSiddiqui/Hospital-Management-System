@@ -35,16 +35,16 @@ public class Bill {
         return discount;
     }
 
+    public double getTotalAmount() {
+        return totalAmount;
+    }
+
     public boolean isPaid() {
         return isPaid;
     }
 
     public void setPaid(boolean b) {
         this.isPaid = b;
-    }
-
-    public double getTotalAmount() {
-        return totalAmount;
     }
 
     public double calculateTotal() {
@@ -58,13 +58,13 @@ public class Bill {
     }
 
     public void displayInfo() {
-        System.out.println("Bill ID          : " + billId);
-        System.out.println("Patient ID       : " + patientId);
-        System.out.println("Consultation Fee : Rs. " + consultationFee);
-        System.out.println("Medicine Charges : Rs. " + medicineCharges);
-        System.out.println("Room Charges     : Rs. " + roomCharges);
-        System.out.println("Discount         : " + discount + "%");
-        System.out.println("Total Amount     : Rs. " + calculateTotal());
-        System.out.println("Status           : " + (isPaid ? "Paid" : "Unpaid"));
+        System.out.println("Bill ID         : " + billId);
+        System.out.println("Patient ID      : " + patientId);
+        System.out.println("Consultation Fee: Rs. " + consultationFee);
+        System.out.println("Medicine Charges: Rs. " + medicineCharges);
+        System.out.println("Room Charges    : Rs. " + roomCharges);
+        System.out.println("Discount        : " + discount + "%");
+        System.out.println("Total Amount    : Rs. " + calculateTotal());
+        System.out.println("Status          : " + (isPaid ? "Paid" : "Unpaid"));
     }
 }

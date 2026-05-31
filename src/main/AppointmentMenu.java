@@ -2,8 +2,7 @@ package main;
 
 import filehandling.FileManager;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.*;
 
 public class AppointmentMenu {
 
@@ -17,8 +16,6 @@ public class AppointmentMenu {
             System.out.println("2. Cancel Appointment");
             System.out.println("3. View All Appointments");
             System.out.println("0. Back");
-            System.out.println("-----------------------------");
-
             int choice = ConsoleHelper.getMenuChoice(0, 3);
             switch (choice) {
                 case 1:
@@ -47,31 +44,24 @@ public class AppointmentMenu {
         String notes = ConsoleHelper.getInput("Notes (optional)");
 
         if (id.isEmpty() || patientId.isEmpty() || doctorId.isEmpty() || date.isEmpty()) {
-            System.out.println("ID, Patient ID, Doctor ID and Date are required.");
-            
+            System.out.println("ID, Patient ID, Doctor ID, and Date are required.");
             return;
         }
-
         if (FileManager.recordExists(FILE, id)) {
             System.out.println("Appointment ID already exists.");
-            
             return;
         }
 
-        String record = id + "," + patientId + "," + doctorId + ","
-                + date + "," + timeSlot + ",Scheduled," + notes;
+        String record = id + "," + patientId + "," + doctorId + "," + date + "," + timeSlot + ",Scheduled," + notes;
         FileManager.saveRecord(FILE, record);
-        System.out.println("Appointment booked successfully.");
-        
+        System.out.println("Appointment booked.");
     }
 
     public static void cancel() {
         System.out.println("\n-- Cancel Appointment --");
         String id = ConsoleHelper.getInput("Appointment ID to cancel");
-
         if (!FileManager.recordExists(FILE, id)) {
             System.out.println("Appointment not found.");
-            
             return;
         }
 
@@ -88,7 +78,6 @@ public class AppointmentMenu {
         }
         FileManager.rewriteFile(FILE, updated);
         System.out.println("Appointment cancelled.");
-        
     }
 
     public static void viewAll() {
@@ -96,19 +85,18 @@ public class AppointmentMenu {
         List<String> records = FileManager.loadRecords(FILE);
         if (records.isEmpty()) {
             System.out.println("No appointments found.");
-        } else {
-            System.out.println("-----------------------------");
-            for (String r : records) {
-                String[] p = r.split(",", -1);
-                System.out.println("ID        : " + p[0]);
-                System.out.println("Patient   : " + p[1]);
-                System.out.println("Doctor    : " + p[2]);
-                System.out.println("Date      : " + p[3]);
-                System.out.println("Time      : " + p[4]);
-                System.out.println("Status    : " + p[5]);
-                System.out.println("-----------------------------");
-            }
+            return;
         }
-        
+        for (String r : records) {
+            String[] p = r.split(",", -1);
+            System.out.println("-----------------------------");
+            System.out.println("ID      : " + p[0]);
+            System.out.println("Patient : " + p[1]);
+            System.out.println("Doctor  : " + p[2]);
+            System.out.println("Date    : " + p[3]);
+            System.out.println("Time    : " + p[4]);
+            System.out.println("Status  : " + p[5]);
+        }
+        System.out.println("-----------------------------");
     }
 }
