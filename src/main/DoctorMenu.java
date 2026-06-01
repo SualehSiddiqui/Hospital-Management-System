@@ -69,7 +69,7 @@ public class DoctorMenu {
     }
 
     public static void viewAll() {
-        System.out.println("\n-- All Doctors --");
+        System.out.println("-- All Doctors --");
         List<String> records = FileManager.loadRecords(FILE);
         if (records.isEmpty()) {
             System.out.println("No doctors found.");
@@ -103,8 +103,12 @@ public class DoctorMenu {
         for (String r : records) {
             String[] p = r.split(",");
             if (p[0].trim().equals(id)) {
-                if (!phone.isEmpty()) p[4] = phone;
-                if (!specialization.isEmpty()) p[5] = specialization;
+                if (!phone.isEmpty())
+                    p[4] = phone;
+
+                if (!specialization.isEmpty())
+                    p[5] = specialization;
+
                 p[7] = String.valueOf(fee);
                 updated.add(String.join(",", p));
             } else {
